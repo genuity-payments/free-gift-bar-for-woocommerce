@@ -1,0 +1,49 @@
+.fgbfw-tiers {
+	margin-bottom: 10px;
+	max-width: 760px;
+}
+
+.fgbfw-tier-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+.fgbfw-tier-row--head {
+	margin-bottom: 4px;
+	font-weight: 600;
+	color: #50575e;
+}
+
+.fgbfw-tier-row__handle {
+	flex: 0 0 16px;
+	color: #a7aaad;
+	text-align: center;
+}
+
+.fgbfw-tier-row__threshold {
+	flex: 0 0 140px;
+}
+
+.fgbfw-tier-row__threshold-input {
+	width: 100%;
+}
+
+.fgbfw-tier-row__gift {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.fgbfw-tier-row .select2-container,
+.fgbfw-tier-row__gift {
+	width: 100% !important;
+}
+
+.fgbfw-tier-row__actions {
+	flex: 0 0 auto;
+}
+
+.fgbfw-tier-row--head .fgbfw-tier-row__gift {
+	flex: 1 1 auto;
+}

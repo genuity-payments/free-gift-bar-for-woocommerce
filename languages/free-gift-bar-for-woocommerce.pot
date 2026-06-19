@@ -1,0 +1,83 @@
+# Copyright (C) 2026 Vancouver Built with Love
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Free Gift Bar for WooCommerce 1.0.11\n"
+"Report-Msgid-Bugs-To: https://vancouverbuilt.onrender.com/\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: free-gift-bar-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+msgid "Free Gift Bar for WooCommerce"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Free Gift Bar"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Enable free gift bar"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Gift tiers"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Cart threshold"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Free gift product"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "+ Add tier"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Remove tier"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Gift stacking"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Cumulative — give every gift the customer has unlocked across all passed tiers."
+msgstr ""
+
+#: includes/class-admin.php
+msgid "Highest only — give just the single best tier the customer qualifies for."
+msgstr ""
+
+#: includes/class-bar.php
+msgid "%1$d of %2$d gifts unlocked — spend %3$s more to unlock: %4$s"
+msgstr ""
+
+#: includes/class-bar.php
+msgid "Spend %1$s more to unlock your free gift: %2$s"
+msgstr ""
+
+#: includes/class-bar.php
+msgid "Congrats — you have unlocked all %d free gifts!"
+msgstr ""
+
+#: includes/class-bar.php
+msgid "Congrats — your free gift has been added: %s"
+msgstr ""
+
+#: includes/class-cart.php
+msgid "Free gift"
+msgstr ""
+
+#: free-gift-bar-for-woocommerce.php
+msgid "Free Gift Bar for WooCommerce requires WooCommerce to be installed and active."
+msgstr ""

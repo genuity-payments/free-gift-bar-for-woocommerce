@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="Gift box">
+  <rect x="13" y="31" width="46" height="30" rx="5" fill="#e44747"/>
+  <path d="M13 36c0-2.76 2.24-5 5-5h36c2.76 0 5 2.24 5 5v4H13v-4Z" fill="#f05a5a"/>
+  <rect x="32" y="28" width="8" height="33" fill="#ffd166"/>
+  <rect x="10" y="23" width="52" height="12" rx="4" fill="#f25f5c"/>
+  <rect x="31" y="23" width="10" height="38" fill="#ffe08a"/>
+  <path d="M34.8 23.4c-7.7-1-13.3-3.8-13.3-8.1 0-3.2 2.6-5.5 5.9-5.5 4.5 0 7.2 4.8 8.6 10.2l-1.2 3.4Z" fill="#f8c64e"/>
+  <path d="M37.2 23.4c7.7-1 13.3-3.8 13.3-8.1 0-3.2-2.6-5.5-5.9-5.5-4.5 0-7.2 4.8-8.6 10.2l1.2 3.4Z" fill="#f8c64e"/>
+  <path d="M34.5 23.2c-4.8-.8-8.5-2.7-8.5-5.4 0-1.4 1.1-2.4 2.6-2.4 2.6 0 4.6 3.8 5.9 7.8Z" fill="#ffe08a"/>
+  <path d="M37.5 23.2c4.8-.8 8.5-2.7 8.5-5.4 0-1.4-1.1-2.4-2.6-2.4-2.6 0-4.6 3.8-5.9 7.8Z" fill="#ffe08a"/>
+  <path d="M18 44h36v3H18v-3Z" fill="#cf3737" opacity=".45"/>
+  <path d="M18 55h36v3H18v-3Z" fill="#cf3737" opacity=".35"/>
+</svg>
