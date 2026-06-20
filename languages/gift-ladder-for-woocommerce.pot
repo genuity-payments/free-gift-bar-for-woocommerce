@@ -2,20 +2,20 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Free Gift Bar for WooCommerce 1.0.11\n"
+"Project-Id-Version: Gift Ladder for WooCommerce 1.0.12\n"
 "Report-Msgid-Bugs-To: https://vancouverbuilt.onrender.com/\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Domain: free-gift-bar-for-woocommerce\n"
+"X-Domain: gift-ladder-for-woocommerce\n"
 
 #. Plugin Name of the plugin
-msgid "Free Gift Bar for WooCommerce"
+msgid "Gift Ladder for WooCommerce"
 msgstr ""
 
 #: includes/class-admin.php
-msgid "Free Gift Bar"
+msgid "Gift Ladder"
 msgstr ""
 
 #: includes/class-admin.php
@@ -78,6 +78,6 @@ msgstr ""
 msgid "Free gift"
 msgstr ""
 
-#: free-gift-bar-for-woocommerce.php
-msgid "Free Gift Bar for WooCommerce requires WooCommerce to be installed and active."
+#: gift-ladder-for-woocommerce.php
+msgid "Gift Ladder for WooCommerce requires WooCommerce to be installed and active."
 msgstr ""

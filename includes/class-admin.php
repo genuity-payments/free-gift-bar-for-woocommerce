@@ -126,8 +126,8 @@ class FGBFW_Admin {
 	public function add_settings_link( $links ) {
 		$settings_link = sprintf(
 			'<a href="%s">%s</a>',
-			esc_url( admin_url( 'admin.php?page=free-gift-bar-for-woocommerce' ) ),
-			esc_html__( 'Settings', 'free-gift-bar-for-woocommerce' )
+			esc_url( admin_url( 'admin.php?page=gift-ladder-for-woocommerce' ) ),
+			esc_html__( 'Settings', 'gift-ladder-for-woocommerce' )
 		);
 
 		array_unshift( $links, $settings_link );
@@ -140,10 +140,10 @@ class FGBFW_Admin {
 	public function add_menu_page() {
 		add_submenu_page(
 			'woocommerce',
-			__( 'Free Gift Bar', 'free-gift-bar-for-woocommerce' ),
-			__( 'Free Gift Bar', 'free-gift-bar-for-woocommerce' ),
+			__( 'Gift Ladder', 'gift-ladder-for-woocommerce' ),
+			__( 'Gift Ladder', 'gift-ladder-for-woocommerce' ),
 			'manage_woocommerce',
-			'free-gift-bar-for-woocommerce',
+			'gift-ladder-for-woocommerce',
 			array( $this, 'render_page' )
 		);
 	}
@@ -169,7 +169,7 @@ class FGBFW_Admin {
 	 * @param string $hook Current admin page hook.
 	 */
 	public function enqueue_admin_assets( $hook ) {
-		if ( 'woocommerce_page_free-gift-bar-for-woocommerce' !== $hook ) {
+		if ( 'woocommerce_page_gift-ladder-for-woocommerce' !== $hook ) {
 			return;
 		}
 
@@ -253,20 +253,20 @@ class FGBFW_Admin {
 		<div class="fgbfw-tier-row">
 			<span class="fgbfw-tier-row__handle" aria-hidden="true">&#9776;</span>
 			<label class="fgbfw-tier-row__threshold">
-				<span class="screen-reader-text"><?php esc_html_e( 'Cart threshold amount', 'free-gift-bar-for-woocommerce' ); ?></span>
+				<span class="screen-reader-text"><?php esc_html_e( 'Cart threshold amount', 'gift-ladder-for-woocommerce' ); ?></span>
 				<input
 					type="number"
 					step="0.01"
 					min="0"
 					name="<?php echo esc_attr( $name ); ?>[threshold]"
 					value="<?php echo esc_attr( $threshold ); ?>"
-					placeholder="<?php esc_attr_e( 'Threshold', 'free-gift-bar-for-woocommerce' ); ?>"
+					placeholder="<?php esc_attr_e( 'Threshold', 'gift-ladder-for-woocommerce' ); ?>"
 					class="fgbfw-tier-row__threshold-input">
 			</label>
 			<select
 				name="<?php echo esc_attr( $name ); ?>[gift_product_id]"
 				class="wc-product-search fgbfw-tier-row__gift"
-				data-placeholder="<?php esc_attr_e( 'Search for a product or variation...', 'free-gift-bar-for-woocommerce' ); ?>"
+				data-placeholder="<?php esc_attr_e( 'Search for a product or variation...', 'gift-ladder-for-woocommerce' ); ?>"
 				data-action="woocommerce_json_search_products_and_variations"
 				data-allow_clear="true">
 				<?php if ( $product ) : ?>
@@ -275,8 +275,8 @@ class FGBFW_Admin {
 					</option>
 				<?php endif; ?>
 			</select>
-			<button type="button" class="button fgbfw-remove-tier" aria-label="<?php esc_attr_e( 'Remove tier', 'free-gift-bar-for-woocommerce' ); ?>">
-				<?php esc_html_e( 'Remove', 'free-gift-bar-for-woocommerce' ); ?>
+			<button type="button" class="button fgbfw-remove-tier" aria-label="<?php esc_attr_e( 'Remove tier', 'gift-ladder-for-woocommerce' ); ?>">
+				<?php esc_html_e( 'Remove', 'gift-ladder-for-woocommerce' ); ?>
 			</button>
 		</div>
 		<?php
@@ -295,28 +295,28 @@ class FGBFW_Admin {
 		$stacking = self::get_stacking();
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Free Gift Bar for WooCommerce', 'free-gift-bar-for-woocommerce' ); ?></h1>
+			<h1><?php esc_html_e( 'Gift Ladder for WooCommerce', 'gift-ladder-for-woocommerce' ); ?></h1>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'fgbfw_settings_group' ); ?>
 
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Enable', 'free-gift-bar-for-woocommerce' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Enable', 'gift-ladder-for-woocommerce' ); ?></th>
 						<td>
 							<label>
 								<input type="checkbox" name="<?php echo esc_attr( self::OPTION_KEY ); ?>[enabled]" value="1" <?php checked( 'yes', $settings['enabled'] ); ?>>
-								<?php esc_html_e( 'Enable free gift bar', 'free-gift-bar-for-woocommerce' ); ?>
+								<?php esc_html_e( 'Enable free gift bar', 'gift-ladder-for-woocommerce' ); ?>
 							</label>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Gift tiers', 'free-gift-bar-for-woocommerce' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Gift tiers', 'gift-ladder-for-woocommerce' ); ?></th>
 						<td>
 							<div id="fgbfw-tiers" class="fgbfw-tiers">
 								<div class="fgbfw-tier-row fgbfw-tier-row--head">
 									<span class="fgbfw-tier-row__handle" aria-hidden="true"></span>
-									<span class="fgbfw-tier-row__threshold"><?php esc_html_e( 'Cart threshold', 'free-gift-bar-for-woocommerce' ); ?></span>
-									<span class="fgbfw-tier-row__gift"><?php esc_html_e( 'Free gift product', 'free-gift-bar-for-woocommerce' ); ?></span>
+									<span class="fgbfw-tier-row__threshold"><?php esc_html_e( 'Cart threshold', 'gift-ladder-for-woocommerce' ); ?></span>
+									<span class="fgbfw-tier-row__gift"><?php esc_html_e( 'Free gift product', 'gift-ladder-for-woocommerce' ); ?></span>
 									<span class="fgbfw-tier-row__actions"></span>
 								</div>
 								<?php
@@ -330,10 +330,10 @@ class FGBFW_Admin {
 								?>
 							</div>
 							<p>
-								<button type="button" class="button" id="fgbfw-add-tier"><?php esc_html_e( '+ Add tier', 'free-gift-bar-for-woocommerce' ); ?></button>
+								<button type="button" class="button" id="fgbfw-add-tier"><?php esc_html_e( '+ Add tier', 'gift-ladder-for-woocommerce' ); ?></button>
 							</p>
 							<p class="description">
-								<?php esc_html_e( 'Add one row per spending tier. Each tier gives away the exact product or variation you select once the cart subtotal reaches its threshold. Tiers are ordered by threshold automatically.', 'free-gift-bar-for-woocommerce' ); ?>
+								<?php esc_html_e( 'Add one row per spending tier. Each tier gives away the exact product or variation you select once the cart subtotal reaches its threshold. Tiers are ordered by threshold automatically.', 'gift-ladder-for-woocommerce' ); ?>
 							</p>
 
 							<script type="text/html" id="fgbfw-tier-template">
@@ -342,46 +342,46 @@ class FGBFW_Admin {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Gift stacking', 'free-gift-bar-for-woocommerce' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Gift stacking', 'gift-ladder-for-woocommerce' ); ?></th>
 						<td>
 							<fieldset>
 								<label>
 									<input type="radio" name="<?php echo esc_attr( self::OPTION_KEY ); ?>[gift_stacking]" value="cumulative" <?php checked( 'cumulative', $stacking ); ?>>
-									<?php esc_html_e( 'Cumulative — give every gift the customer has unlocked across all passed tiers.', 'free-gift-bar-for-woocommerce' ); ?>
+									<?php esc_html_e( 'Cumulative — give every gift the customer has unlocked across all passed tiers.', 'gift-ladder-for-woocommerce' ); ?>
 								</label>
 								<br>
 								<label>
 									<input type="radio" name="<?php echo esc_attr( self::OPTION_KEY ); ?>[gift_stacking]" value="highest" <?php checked( 'highest', $stacking ); ?>>
-									<?php esc_html_e( 'Highest only — give just the single best tier the customer qualifies for.', 'free-gift-bar-for-woocommerce' ); ?>
+									<?php esc_html_e( 'Highest only — give just the single best tier the customer qualifies for.', 'gift-ladder-for-woocommerce' ); ?>
 								</label>
 							</fieldset>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="fgbfw_bar_color"><?php esc_html_e( 'Progress bar color', 'free-gift-bar-for-woocommerce' ); ?></label></th>
+						<th scope="row"><label for="fgbfw_bar_color"><?php esc_html_e( 'Progress bar color', 'gift-ladder-for-woocommerce' ); ?></label></th>
 						<td>
 							<input type="color" id="fgbfw_bar_color" name="<?php echo esc_attr( self::OPTION_KEY ); ?>[bar_color]" value="<?php echo esc_attr( $settings['bar_color'] ); ?>">
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="fgbfw_success_bar_color"><?php esc_html_e( 'Success bar color', 'free-gift-bar-for-woocommerce' ); ?></label></th>
+						<th scope="row"><label for="fgbfw_success_bar_color"><?php esc_html_e( 'Success bar color', 'gift-ladder-for-woocommerce' ); ?></label></th>
 						<td>
 							<input type="color" id="fgbfw_success_bar_color" name="<?php echo esc_attr( self::OPTION_KEY ); ?>[success_bar_color]" value="<?php echo esc_attr( $settings['success_bar_color'] ); ?>">
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Display locations', 'free-gift-bar-for-woocommerce' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Display locations', 'gift-ladder-for-woocommerce' ); ?></th>
 						<td>
 							<p>
 								<label>
 									<input type="checkbox" name="<?php echo esc_attr( self::OPTION_KEY ); ?>[display_cart]" value="1" <?php checked( 'yes', $settings['display_cart'] ); ?>>
-									<?php esc_html_e( 'Display on cart', 'free-gift-bar-for-woocommerce' ); ?>
+									<?php esc_html_e( 'Display on cart', 'gift-ladder-for-woocommerce' ); ?>
 								</label>
 							</p>
 							<p>
 								<label>
 									<input type="checkbox" name="<?php echo esc_attr( self::OPTION_KEY ); ?>[display_checkout]" value="1" <?php checked( 'yes', $settings['display_checkout'] ); ?>>
-									<?php esc_html_e( 'Display on checkout', 'free-gift-bar-for-woocommerce' ); ?>
+									<?php esc_html_e( 'Display on checkout', 'gift-ladder-for-woocommerce' ); ?>
 								</label>
 							</p>
 						</td>

@@ -1,27 +1,28 @@
 <?php
 /**
- * Plugin Name: Free Gift Bar for WooCommerce
- * Plugin URI: https://vancouverbuilt.onrender.com/
- * Description: Automatically adds free gifts when the cart reaches one or more store-defined spending tiers and displays a progress bar toward the next gift.
- * Version: 1.0.11
+ * Plugin Name: Gift Ladder for WooCommerce
+ * Description: Show customers a live cart progress bar that automatically unlocks free gifts as their order total climbs through one or more spending tiers.
+ * Version: 1.0.13
  * Author: Vancouver Built with Love
- * Text Domain: free-gift-bar-for-woocommerce
+ * Author URI: https://vancouverbuilt.onrender.com/
+ * Text Domain: gift-ladder-for-woocommerce
  * Domain Path: /languages
  * Requires at least: 6.0
  * Requires PHP: 7.4
+ * Requires Plugins: woocommerce
  * WC requires at least: 6.0
  * WC tested up to: 9.0
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  *
- * @package FreeGiftBarForWooCommerce
+ * @package GiftLadderForWooCommerce
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FGBFW_VERSION', '1.0.11' );
+define( 'FGBFW_VERSION', '1.0.13' );
 define( 'FGBFW_PLUGIN_FILE', __FILE__ );
 define( 'FGBFW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FGBFW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -46,7 +47,7 @@ function fgbfw_woocommerce_missing_notice() {
 	}
 
 	echo '<div class="notice notice-error"><p>';
-	echo esc_html__( 'Free Gift Bar for WooCommerce requires WooCommerce to be installed and active.', 'free-gift-bar-for-woocommerce' );
+	echo esc_html__( 'Gift Ladder for WooCommerce requires WooCommerce to be installed and active.', 'gift-ladder-for-woocommerce' );
 	echo '</p></div>';
 }
 
@@ -69,7 +70,7 @@ function fgbfw_get_product_display_name( $product ) {
 		if ( $variation ) {
 			$name = sprintf(
 				/* translators: 1: product name, 2: variation attributes */
-				__( '%1$s - %2$s', 'free-gift-bar-for-woocommerce' ),
+				__( '%1$s - %2$s', 'gift-ladder-for-woocommerce' ),
 				$name,
 				$variation
 			);

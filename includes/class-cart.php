@@ -290,8 +290,8 @@ class FGBFW_Cart {
 	public function show_gift_cart_item_data( $item_data, $cart_item ) {
 		if ( $this->is_gift_cart_item( $cart_item ) ) {
 			$item_data[] = array(
-				'key'   => __( 'Free gift', 'free-gift-bar-for-woocommerce' ),
-				'value' => __( 'Yes', 'free-gift-bar-for-woocommerce' ),
+				'key'   => __( 'Free gift', 'gift-ladder-for-woocommerce' ),
+				'value' => __( 'Yes', 'gift-ladder-for-woocommerce' ),
 			);
 		}
 
@@ -314,7 +314,7 @@ class FGBFW_Cart {
 		$item->set_subtotal( 0 );
 		$item->set_total( 0 );
 		$item->add_meta_data( '_fgbfw_free_gift', 'yes', true );
-		$item->add_meta_data( __( 'Free gift', 'free-gift-bar-for-woocommerce' ), __( 'Yes', 'free-gift-bar-for-woocommerce' ), true );
+		$item->add_meta_data( __( 'Free gift', 'gift-ladder-for-woocommerce' ), __( 'Yes', 'gift-ladder-for-woocommerce' ), true );
 	}
 
 	/**
@@ -542,11 +542,10 @@ class FGBFW_Cart {
 			)
 		);
 
-		// Intentionally fire WooCommerce's own cart-item filter so the manually
-		// inserted gift line is processed exactly like a normal add-to-cart by
-		// WooCommerce and other extensions.
-		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Re-using WooCommerce core filter by design.
-		WC()->cart->cart_contents[ $cart_item_key ] = apply_filters( 'woocommerce_add_cart_item', $cart_item, $cart_item_key );
+		// Prepare the gift line directly (quantity plus a zero-priced, in-stock
+		// product object) instead of invoking WooCommerce core hooks from inside
+		// the plugin.
+		WC()->cart->cart_contents[ $cart_item_key ] = $this->prepare_gift_cart_item( $cart_item, $cart_item_key );
 
 		return $cart_item_key;
 	}

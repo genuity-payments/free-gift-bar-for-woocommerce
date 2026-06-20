@@ -1,20 +1,22 @@
-=== Free Gift Bar for WooCommerce ===
-Contributors: free-gift-bar-contributors
+=== Gift Ladder for WooCommerce ===
+Contributors: vancouverbuilt
 Tags: woocommerce, free gift, cart, checkout, progress bar
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
 WC requires at least: 6.0
 WC tested up to: 9.0
-Stable tag: 1.0.11
+Stable tag: 1.0.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Automatically add free gift products when a WooCommerce cart reaches one or more store-defined spending tiers.
+Show shoppers a live progress bar that unlocks free gifts as their cart total climbs through one or more spending tiers.
 
 == Description ==
 
-Free Gift Bar for WooCommerce adds a simple sitewide progress bar, showing customers how close they are to unlocking the next free gift across one or more spending tiers.
+Gift Ladder for WooCommerce shows your customers a progress bar — in the cart, at checkout, and across your store — that fills as they add products. Each spending tier you configure automatically rewards them with a free gift the moment their cart total reaches it, encouraging larger orders and a higher average order value.
+
+You decide whether shoppers keep every gift they unlock along the way (cumulative) or only the single highest tier they reach. Gifts are real products or variations from your own catalog, added automatically at no charge — there is no need to create separate "free gift" products.
 
 There are no pro features, upsells, tracking scripts, or external libraries.
 
@@ -27,7 +29,7 @@ Features:
 * Choose progress and success bar colors.
 * Display the progress bar across the storefront.
 * Link the gift name to the product page.
-* Use the [free_gift_bar] shortcode anywhere shortcodes are supported.
+* Use the [fgbfw_gift_bar] shortcode anywhere shortcodes are supported.
 * Automatically add the gift when the cart reaches the threshold.
 * Automatically remove the gift when the cart drops below the threshold.
 * Force the gift price to zero.
@@ -37,10 +39,10 @@ Features:
 
 == Installation ==
 
-1. Upload the `free-gift-bar-for-woocommerce` folder to `/wp-content/plugins/`.
+1. Upload the `gift-ladder-for-woocommerce` folder to `/wp-content/plugins/`.
 2. Activate the plugin through the Plugins screen in WordPress.
-3. Go to WooCommerce > Free Gift Bar.
-4. Enable the plugin, set a threshold, and search for the exact gift product or variation.
+3. Go to WooCommerce > Gift Ladder.
+4. Enable the plugin, add one or more spending tiers, and search for the exact gift product or variation for each tier.
 
 == Frequently Asked Questions ==
 
@@ -54,9 +56,20 @@ No. Gift cart items added by this plugin are excluded from the threshold calcula
 
 = Can I place the bar manually? =
 
-Yes. Use the `[free_gift_bar]` shortcode.
+Yes. Use the `[fgbfw_gift_bar]` shortcode.
 
 == Changelog ==
+
+= 1.0.13 =
+
+* Prefixed the shortcode (now [fgbfw_gift_bar]) so all plugin identifiers use the plugin's unique prefix.
+* The free gift line is now prepared directly instead of re-invoking a WooCommerce core filter from within the plugin.
+
+= 1.0.12 =
+
+* Renamed the plugin to "Gift Ladder for WooCommerce".
+* Added the "Requires Plugins: woocommerce" header.
+* Clearer plugin description.
 
 = 1.0.11 =
 

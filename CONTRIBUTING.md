@@ -1,17 +1,17 @@
 # Contributing
 
-Thanks for your interest in improving Free Gift Bar! This is a free, community-oriented
+Thanks for your interest in improving Gift Ladder! This is a free, community-oriented
 plugin and contributions are genuinely welcome — bug fixes, features, translations, and
 docs alike.
 
 ## Ways to help
 
-- **Report a bug** — open an [issue](https://github.com/genuity-payments/free-gift-bar-for-woocommerce/issues)
+- **Report a bug** — open an [issue](https://github.com/genuity-payments/gift-ladder-for-woocommerce/issues)
   with steps to reproduce, your WordPress + WooCommerce versions, and what you expected.
 - **Suggest a feature** — open an issue describing the use case. Small, focused additions
   that keep the plugin lightweight are the easiest to merge.
 - **Submit a pull request** — see below.
-- **Translate** — the `languages/free-gift-bar-for-woocommerce.pot` template is ready for new locales.
+- **Translate** — the `languages/gift-ladder-for-woocommerce.pot` template is ready for new locales.
 
 ## Pull requests
 
@@ -26,7 +26,7 @@ docs alike.
 
 ## Development notes
 
-- Plugin entry point: `free-gift-bar-for-woocommerce.php`
+- Plugin entry point: `gift-ladder-for-woocommerce.php`
 - Logic lives in `includes/` (`class-admin.php`, `class-bar.php`, `class-cart.php`)
 - Front-end assets in `assets/`
 - The gift cart line intentionally reuses WooCommerce's core cart-item filters so the gift

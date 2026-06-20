@@ -28,7 +28,7 @@ class FGBFW_Bar {
 		add_action( 'woocommerce_before_cart', array( $this, 'display_on_cart' ) );
 		add_action( 'woocommerce_before_checkout_form', array( $this, 'display_on_checkout' ) );
 		add_action( 'wp_footer', array( $this, 'display_sitewide' ), 5 );
-		add_shortcode( 'free_gift_bar', array( $this, 'render_shortcode' ) );
+		add_shortcode( 'fgbfw_gift_bar', array( $this, 'render_shortcode' ) );
 		add_filter( 'woocommerce_add_to_cart_fragments', array( $this, 'cart_fragment' ) );
 	}
 
@@ -278,7 +278,7 @@ class FGBFW_Bar {
 			if ( $unlocked_count > 0 ) {
 				return sprintf(
 					/* translators: 1: unlocked count, 2: total tiers, 3: remaining amount, 4: linked gift product name */
-					__( '%1$d of %2$d gifts unlocked — spend %3$s more to unlock: %4$s', 'free-gift-bar-for-woocommerce' ),
+					__( '%1$d of %2$d gifts unlocked — spend %3$s more to unlock: %4$s', 'gift-ladder-for-woocommerce' ),
 					$unlocked_count,
 					$total_tiers,
 					wc_price( $remaining ),
@@ -288,7 +288,7 @@ class FGBFW_Bar {
 
 			return sprintf(
 				/* translators: 1: remaining amount, 2: linked gift product name */
-				__( 'Spend %1$s more to unlock your free gift: %2$s', 'free-gift-bar-for-woocommerce' ),
+				__( 'Spend %1$s more to unlock your free gift: %2$s', 'gift-ladder-for-woocommerce' ),
 				wc_price( $remaining ),
 				$gift_link
 			);
@@ -297,7 +297,7 @@ class FGBFW_Bar {
 		if ( $total_tiers > 1 ) {
 			return sprintf(
 				/* translators: %d: total number of gifts unlocked */
-				__( 'Congrats — you have unlocked all %d free gifts!', 'free-gift-bar-for-woocommerce' ),
+				__( 'Congrats — you have unlocked all %d free gifts!', 'gift-ladder-for-woocommerce' ),
 				$total_tiers
 			);
 		}
@@ -306,7 +306,7 @@ class FGBFW_Bar {
 
 		return sprintf(
 			/* translators: %s: linked gift product name */
-			__( 'Congrats — your free gift has been added: %s', 'free-gift-bar-for-woocommerce' ),
+			__( 'Congrats — your free gift has been added: %s', 'gift-ladder-for-woocommerce' ),
 			$top_product ? $this->gift_link( $top_product ) : ''
 		);
 	}

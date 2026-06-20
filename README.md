@@ -1,8 +1,8 @@
-# Free Gift Bar for WooCommerce
+# Gift Ladder for WooCommerce
 
-A free, open-source WooCommerce plugin that automatically adds free gift products when a
-shopper's cart reaches one or more spending tiers — and shows a progress bar nudging them
-toward the next gift.
+A free, open-source WooCommerce plugin that shows shoppers a live cart **progress bar** which
+automatically unlocks **free gifts** as their order total climbs through one or more spending
+tiers — encouraging larger orders and a higher average order value.
 
 **No pro version. No upsells. No tracking. No external libraries.** Just a genuinely useful
 plugin, free forever, that you're welcome to fork and make your own.
@@ -18,7 +18,7 @@ plugin, free forever, that you're welcome to fork and make your own.
 - Choose **cumulative** (keep every unlocked gift) or **highest-only** stacking
 - Pick the gift from your **existing products and variations** — no special "gift" SKUs
 - Customisable **progress** and **success** bar colors
-- Show the bar across the storefront, or place it anywhere with the `[free_gift_bar]` shortcode
+- Show the bar across the storefront, or place it anywhere with the `[fgbfw_gift_bar]` shortcode
 - Gift is **auto-added** at the threshold and **auto-removed** if the cart drops below it
 - Gift price forced to **zero** and **excluded** from the threshold calculation
 - **HPOS compatible**; works with WordPress 6.0+ and WooCommerce 6.0+
@@ -29,27 +29,27 @@ plugin, free forever, that you're welcome to fork and make your own.
 
 **From a release (recommended)**
 
-1. Download the latest `free-gift-bar-for-woocommerce.zip` from the
-   [Releases page](https://github.com/genuity-payments/free-gift-bar-for-woocommerce/releases/latest).
+1. Download the latest `gift-ladder-for-woocommerce.zip` from the
+   [Releases page](https://github.com/genuity-payments/gift-ladder-for-woocommerce/releases/latest).
 2. In WordPress admin: **Plugins → Add New → Upload Plugin**, choose the `.zip`, **Install Now**, then **Activate**.
-3. Go to **WooCommerce → Free Gift Bar**, set a threshold, and pick a gift product.
+3. Go to **WooCommerce → Gift Ladder**, set a threshold, and pick a gift product.
 
 **From source**
 
 Clone into your plugins directory and activate:
 
 ```bash
-git clone https://github.com/genuity-payments/free-gift-bar-for-woocommerce.git \
-  wp-content/plugins/free-gift-bar-for-woocommerce
+git clone https://github.com/genuity-payments/gift-ladder-for-woocommerce.git \
+  wp-content/plugins/gift-ladder-for-woocommerce
 ```
 
 ## Usage
 
-Configure tiers under **WooCommerce → Free Gift Bar**. The bar renders automatically across
-the storefront; to place it manually, use the shortcode:
+Configure tiers under **WooCommerce → Gift Ladder**. The bar renders automatically across the
+storefront; to place it manually, use the shortcode:
 
 ```
-[free_gift_bar]
+[fgbfw_gift_bar]
 ```
 
 ## Contributing
